@@ -11,14 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // petak = "slot" penanaman pada peta lahan (contoh kode: A1, B2)
         Schema::create('petak', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('wilayah_id') -> constrained('wilayah')->cascadeOnDelete();
-            $table->unsignedInteger('nomor');
-            $table->enum('status', ['kosong', 'dipesan', 'terisi'])->default('kosong');
+            $table->foreignId('lahan_id')->constrained('lahan')->cascadeOnDelete();
+            $table->string('kode', 10);
+            $table->string('baris', 5);
+            $table->unsignedInteger('kolom');
+            $table->string('blok')->nullable();
+            $table->enum('status', ['tersedia', 'dipesan', 'terisi'])->default('tersedia');
             $table->timestamps();
 
-            $table->unique(['wilayah_id', 'nomor']);
+            $table->unique(['lahan_id', 'kode']);
         });
     }
 

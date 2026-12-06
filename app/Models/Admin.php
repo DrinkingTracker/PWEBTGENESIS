@@ -8,7 +8,7 @@ class Admin extends Authenticatable
 {
     protected $table = 'admin';
 
-    protected $fillable = ['nama', 'email', 'no_hp', 'gender', 'password', 'tahun_join'];
+    protected $fillable = ['nama', 'email', 'no_hp', 'jenis_kelamin', 'foto', 'password', 'tahun_join'];
 
     protected $hidden = ['password'];
 

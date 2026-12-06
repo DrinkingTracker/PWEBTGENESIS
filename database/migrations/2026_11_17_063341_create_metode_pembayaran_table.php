@@ -13,7 +13,12 @@ return new class extends Migration
     {
         Schema::create('metode_pembayaran', function (Blueprint $table) {
             $table->id();
-            $table->string('tipe');            
+            $table->string('nama');
+            $table->enum('tipe', ['transfer_bank', 'e_wallet', 'qris', 'virtual_account']);
+            $table->string('nomor_tujuan')->nullable();
+            $table->string('atas_nama')->nullable();
+            $table->text('instruksi')->nullable();
+            $table->boolean('aktif')->default(true);
             $table->timestamps();
         });
     }

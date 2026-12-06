@@ -25,3 +25,13 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+/public/uploads/*/*
+!/public/uploads/*/.gitkeep
+
+# catatan pribadi & gambar referensi desain (tidak dipakai website)
+/.claude/instruksi.MD
+/public/localassets/Referensi UI/
+/public/localassets/Referensi layout/
+
+# video asli (146 MB, melebihi batas GitHub); yang dipakai earth-web.mp4
+/public/localassets/video/earth.mp4

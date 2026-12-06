@@ -1,7 +1,7 @@
 <?php
 
-test('the application returns a successful response', function () {
-    $response = $this->get('/');
+test('beranda bisa dibuka tanpa login', function () {
+    $this->seed();
 
-    $response->assertStatus(200);
+    $this->get('/')->assertOk()->assertSee('TerraGenesis');
 });

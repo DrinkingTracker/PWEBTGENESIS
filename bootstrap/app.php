@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\CekLogin;
+use App\Http\Middleware\CekTamu;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +14,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // middleware buatan sendiri (app/Http/Middleware) untuk mengecek status login
+        $middleware->alias([
+            'cek.login' => CekLogin::class,
+            'cek.tamu' => CekTamu::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

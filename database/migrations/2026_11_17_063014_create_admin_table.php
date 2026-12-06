@@ -13,12 +13,13 @@ return new class extends Migration
     {
         Schema::create('admin', function (Blueprint $table) {
             $table->id();
-            $table->string("nama");
-            $table->string("email") -> unique();
-            $table->string("no_hp", 20) -> nullable();
-            $table->enum("jenis_kelamin", ["L", "P"]) -> nullable();
-            $table->string("password");
-            $table->year("tahun_join") -> nullable();
+            $table->string('nama');
+            $table->string('email')->unique();
+            $table->string('no_hp', 20)->nullable();
+            $table->enum('jenis_kelamin', ['L', 'P'])->nullable();
+            $table->string('foto')->nullable();
+            $table->string('password');
+            $table->year('tahun_join')->nullable();
             $table->timestamps();
         });
     }

@@ -1,0 +1,348 @@
+/* Halaman login & daftar: latar video bumi + panel kaca (token warna ada di global.css) */
+
+.AuthPage {
+    min-height: 100vh;
+    background: var(--hitam-angkasa);
+}
+
+/* ---------- Latar video ---------- */
+
+.Auth-latar {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: var(--hitam-angkasa) var(--poster) center / cover no-repeat;
+}
+
+.Auth-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* gelapkan sisi kiri agar teks sambutan tetap terbaca */
+.Auth-latar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(0, 1, 2, 0.7) 0%, rgba(0, 1, 2, 0.15) 45%, rgba(0, 1, 2, 0.35) 100%),
+        linear-gradient(0deg, rgba(0, 1, 2, 0.5) 0%, transparent 30%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Auth-video {
+        display: none;
+    }
+}
+
+/* ---------- Kerangka ---------- */
+
+.Auth {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr minmax(0, 440px);
+    justify-content: space-between;
+    align-items: center;
+    gap: 48px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 48px 32px;
+}
+
+/* ---------- Sambutan (kiri) ---------- */
+
+.Auth-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--cahaya);
+}
+
+.Auth-logo span {
+    font-family: inherit;
+}
+
+.Auth-sambutan h1 {
+    font-family: var(--font-display);
+    font-size: 52px;
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--cahaya);
+}
+
+.Auth-sambutan h1 a,
+.Auth-sambutan h1 span {
+    font-family: inherit;
+}
+
+.Auth-sambutan h1 a {
+    color: inherit;
+}
+
+.Auth-sambutan h1 span {
+    color: var(--cyan);
+}
+
+.Auth-sambutan > p {
+    max-width: 420px;
+    margin-top: 16px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--nebula);
+}
+
+.Auth-fitur {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    color: var(--nebula);
+}
+
+.Auth-fitur li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.Auth-fitur .Icon {
+    width: 32px;
+    height: 32px;
+    padding: 8px;
+    border: 1px solid var(--garis-input);
+    border-radius: 10px;
+    background-color: var(--kaca);
+    background-clip: padding-box;
+    color: var(--cyan);
+    -webkit-mask: none;
+    mask: none;
+    position: relative;
+}
+
+/* ikon digambar lewat pseudo-element supaya kotak kaca di belakangnya tidak ikut ter-mask */
+.Auth-fitur .Icon::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+/* ---------- Panel kaca (kanan) ---------- */
+
+.Auth-panel {
+    padding: 40px 32px 32px;
+    border: 1px solid var(--garis-input);
+    border-radius: 18px;
+    background: var(--kaca);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 24px 64px rgba(0, 1, 2, 0.5);
+}
+
+.AuthForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.AuthForm-heading {
+    margin-bottom: 8px;
+}
+
+.AuthForm-heading h2 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--cahaya);
+}
+
+.AuthForm-heading p {
+    margin-top: 4px;
+    font-size: 15px;
+    color: var(--nebula);
+}
+
+.AuthForm-error {
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 107, 107, 0.35);
+    border-radius: 10px;
+    background: rgba(255, 107, 107, 0.1);
+    color: var(--bahaya);
+    font-size: 14px;
+}
+
+.AuthForm-bawah {
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--garis-input);
+    text-align: center;
+    font-size: 14px;
+    color: var(--nebula);
+}
+
+.AuthForm-bawah a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--cyan);
+}
+
+.AuthForm-bawah a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.AuthForm-bawah .Icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* ---------- Input dengan ikon di kiri ---------- */
+
+.InputIkon {
+    position: relative;
+    display: block;
+}
+
+.InputIkon > .Icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--redup);
+    pointer-events: none;
+    transition: color 0.15s;
+}
+
+.InputIkon:focus-within > .Icon {
+    color: var(--cyan);
+}
+
+.AuthPage .InputIkon input {
+    padding: 14px 48px;
+    border: 1px solid var(--garis-input);
+    border-radius: 10px;
+    background: rgba(0, 1, 2, 0.45);
+    color: var(--cahaya);
+    font-size: 15px;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.AuthPage .InputIkon input::placeholder {
+    color: var(--redup);
+}
+
+.AuthPage .InputIkon input:hover {
+    border-color: rgba(127, 212, 255, 0.32);
+}
+
+.AuthPage .InputIkon input:focus {
+    outline: 2px solid var(--cyan);
+    outline-offset: -1px;
+    border-color: transparent;
+    background: rgba(0, 1, 2, 0.6);
+}
+
+/* cegah latar putih/kuning dari autofill browser */
+.AuthPage .InputIkon input:-webkit-autofill {
+    -webkit-text-fill-color: var(--cahaya);
+    -webkit-box-shadow: 0 0 0 1000px var(--navy) inset;
+    caret-color: var(--cahaya);
+}
+
+.InputIkon-mata {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--redup);
+    cursor: pointer;
+}
+
+.InputIkon-mata:hover {
+    color: var(--cahaya);
+}
+
+.InputIkon-mata:focus-visible {
+    outline: 2px solid var(--cyan);
+}
+
+/* ---------- Tombol utama: amber lampu kota ---------- */
+
+.AuthPage .Button {
+    margin-top: 8px;
+    padding: 14px 20px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--amber);
+    color: var(--amber-tinta);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    transition: background 0.15s, transform 0.1s;
+}
+
+.AuthPage .Button:hover {
+    background: #ffc46e;
+}
+
+.AuthPage .Button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+/* ---------- Layar kecil ---------- */
+
+@media (max-width: 900px) {
+    .Auth {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: center;
+        gap: 32px;
+        padding: 32px 16px;
+    }
+
+    .Auth-latar::after {
+        background: rgba(0, 1, 2, 0.55);
+    }
+
+    .Auth-logo {
+        margin-bottom: 24px;
+    }
+
+    .Auth-sambutan h1 {
+        font-size: 36px;
+    }
+
+    .Auth-fitur {
+        display: none;
+    }
+
+    .Auth-panel {
+        padding: 32px 20px 24px;
+    }
+}

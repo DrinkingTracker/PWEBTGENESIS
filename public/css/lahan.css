@@ -1,0 +1,183 @@
+.PetaCard {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.JudulBagian {
+    margin-bottom: 16px;
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--cahaya);
+}
+
+/* kartu lahan */
+.LahanCard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 14px 18px;
+}
+
+.LahanCard-foto {
+    height: 170px;
+    margin-bottom: 8px;
+}
+
+.LahanCard-persen {
+    position: absolute;
+    top: 26px;
+    right: 26px;
+    padding: 4px 12px;
+    border: 1px solid var(--garis-input);
+    border-radius: 999px;
+    background: var(--kaca);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: var(--cyan);
+    font-family: var(--font-data);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.LahanCard h3 {
+    font-size: 17px;
+}
+
+.LahanCard-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 8px 0 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--cyan-pucat);
+}
+
+.LahanCard-info dt {
+    font-size: 11px;
+    color: var(--nebula);
+}
+
+.LahanCard-info dd {
+    margin: 0;
+    font-family: var(--font-data);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.LahanCard .Button {
+    margin-top: auto;
+}
+
+/* detail lahan */
+.Detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.Detail-fotoWrap {
+    position: relative;
+}
+
+.Detail-fotoWrap .LahanCard-persen {
+    top: 14px;
+    right: 14px;
+}
+
+.Detail-foto {
+    height: 320px;
+}
+
+.Galeri {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    overflow-x: auto;
+}
+
+.Galeri img {
+    width: 96px;
+    height: 68px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.Detail-nama {
+    margin-top: 18px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.Detail-deskripsi {
+    margin-top: 14px;
+    line-height: 1.6;
+    color: var(--nebula);
+}
+
+.Harga {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-color: rgba(255, 181, 71, 0.3);
+    background: linear-gradient(var(--amber-muda), var(--amber-muda)), var(--navy);
+}
+
+.Harga-ikon {
+    width: 48px;
+    height: 48px;
+    color: var(--amber);
+}
+
+.Harga-nilai {
+    font-family: var(--font-data);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--amber);
+}
+
+.InfoList {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+}
+
+.InfoList div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.InfoList dt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--nebula);
+}
+
+.InfoList dt .Icon {
+    width: 18px;
+    height: 18px;
+    color: var(--cyan);
+}
+
+.InfoList dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+}
+
+.SlotGrid-catatan {
+    margin-top: 14px;
+}
+
+@media (max-width: 1000px) {
+    .Detail {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -13,13 +13,14 @@ return new class extends Migration
     {
         Schema::create('donasi', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('petak_id') -> constrained('petak');
-            $table->foreignId('pohon_id') -> constrained('pohon');
-            $table->foreignId('moderator') -> nullable() -> constrained('admin')->nullOnDelete();
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('petak_id')->constrained('petak');
 
             // isian donatur dari form
             $table->string('nama_donatur');
-            $table->text('pesan') -> nullable();
+            $table->unsignedInteger('jumlah_pohon')->default(1);
+            $table->decimal('total_biaya', 12, 2);
+            $table->text('pesan')->nullable();
 
             $table->dateTime('tanggal_donasi');
             $table->timestamps();

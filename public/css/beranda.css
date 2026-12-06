@@ -1,0 +1,166 @@
+.Hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 360px;
+    margin-bottom: 24px;
+    padding: 48px;
+    border: 1px solid var(--garis);
+    border-radius: var(--radius);
+    background: var(--hitam-angkasa);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* video & poster digeser ke kanan supaya bumi berada di sisi kanan kartu */
+.Hero::before,
+.Hero-video {
+    position: absolute;
+    top: 50%;
+    left: 24%;
+    z-index: -2;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    transform: translateY(-50%);
+}
+
+.Hero::before {
+    content: "";
+    background: var(--poster) center / cover no-repeat;
+}
+
+.Hero-video {
+    object-fit: cover;
+}
+
+/* gelapkan sisi kiri agar teks terbaca */
+.Hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, var(--hitam-angkasa) 25%, rgba(0, 1, 2, 0.6) 55%, rgba(0, 1, 2, 0) 80%);
+}
+
+.Hero-teks {
+    max-width: 520px;
+}
+
+.Hero h1 {
+    font-size: 52px;
+    line-height: 1.05;
+    color: var(--cahaya);
+}
+
+.Hero h2 {
+    margin-top: 12px;
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--cyan);
+}
+
+.Hero p {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--nebula);
+}
+
+.Hero-tombol {
+    margin-top: 24px;
+    padding: 12px 24px;
+    font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Hero-video {
+        display: none;
+    }
+}
+
+.Ringkasan {
+    margin-bottom: 24px;
+}
+
+.Ringkasan .Card-title {
+    margin-bottom: 18px;
+}
+
+.Ringkasan .Stat {
+    padding: 16px;
+    border: 1px solid var(--garis);
+    border-radius: 14px;
+}
+
+.LahanList {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.LahanItem {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px;
+    border: 1px solid var(--garis);
+    border-radius: 16px;
+}
+
+.LahanItem-foto {
+    width: 160px;
+    height: 100px;
+    min-height: 0;
+    flex: 0 0 160px;
+}
+
+.LahanItem-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.LahanItem-info h4 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.LahanItem-info .Progress {
+    max-width: 320px;
+}
+
+@media (max-width: 800px) {
+    .Hero {
+        min-height: 0;
+        padding: 32px 24px;
+    }
+
+    .Hero::before,
+    .Hero-video {
+        left: 0;
+        width: auto;
+        height: 100%;
+    }
+
+    .Hero::after {
+        background: rgba(0, 1, 2, 0.65);
+    }
+
+    .Hero h1 {
+        font-size: 36px;
+    }
+
+    .Hero h2 {
+        font-size: 20px;
+    }
+
+    .LahanItem {
+        flex-wrap: wrap;
+    }
+
+    .LahanItem-foto {
+        width: 100%;
+        flex-basis: 100%;
+    }
+}
